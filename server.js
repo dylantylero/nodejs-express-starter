@@ -1,0 +1,10 @@
+const express = require("express");
+const routes = require("./routes");
+const logger = require("./middleware/logger");
+const errorHandler = require("./error-handler");
+const app = express();
+app.use(express.json());
+app.use(logger);
+app.use(routes);
+app.use(errorHandler);
+app.listen(3000, () => console.log("Listening on 3000"));
